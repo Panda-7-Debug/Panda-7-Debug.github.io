@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cole Manasian Portfolio</title>
+<meta name="claude:search" content="Portfolio site for Cole Manasian, an IT administrator. It presents five case studies of automation and AI projects: a finance desktop app, a sign-in log review skill, an in-house ticketing system, an alloy matcher and a project board. Each has the problem, what was built, how it works and the result. Quiet warm-gray layout with a sidebar, a white panel and a teal accent.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case studies of automation and AI projects by Cole Manasian, IT administrator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: slim sticky sidebar on a warm-gray page, all content in one white framed panel that scrolls.
+   Palette: warm grays with a single deep-teal accent. Numbers set in mono. */
+:root{
+  --bg:#f1f0ed; --surface:#ffffff; --surface-2:#f7f6f3; --hover:#e9e8e3; --line:#e5e3dd; --line-2:#d9d6ce;
+  --ink:#1d1e20; --ink-2:#45474b; --ink-3:#6c6e72;
+  --accent:#0e5a52; --accent-soft:#e0efec; --accent-ink:#ffffff;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgb(30 28 24 / .05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121315; --surface:#1b1c1f; --surface-2:#212226; --hover:#26282c; --line:#2d2f33; --line-2:#3a3c41;
+  --ink:#ecebe8; --ink-2:#c3c2be; --ink-3:#9a9b9f;
+  --accent:#7fd1c4; --accent-soft:#17302d; --accent-ink:#0c1f1c; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121315; --surface:#1b1c1f; --surface-2:#212226; --hover:#26282c; --line:#2d2f33; --line-2:#3a3c41;
+  --ink:#ecebe8; --ink-2:#c3c2be; --ink-3:#9a9b9f;
+  --accent:#7fd1c4; --accent-soft:#17302d; --accent-ink:#0c1f1c; --shadow:none; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance}
+
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:12px;max-width:1240px;margin:0 auto;padding:14px 16px 28px}
+
+/* sidebar */
+.side{position:sticky;top:14px;align-self:start;display:flex;flex-direction:column;gap:16px;padding:6px 4px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px;letter-spacing:.02em;flex:none}
+.brand b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.brand span{display:block;font-size:12.5px;color:var(--ink-3)}
+.navgrp{display:grid;gap:2px}
+.navlabel{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);padding:8px 10px 4px}
+.nav{display:flex;align-items:center;min-height:36px;padding:6px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:14px}
+.nav:hover{background:var(--hover)}
+.nav.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow),0 0 0 1px var(--line)}
+
+/* panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:var(--shadow);overflow:hidden}
+.pad{padding:34px 38px}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;gap:8px}
+  .navgrp{display:flex;flex-wrap:wrap;gap:4px}
+  .navlabel{display:none}
+  .nav{background:var(--surface);box-shadow:0 0 0 1px var(--line);min-height:34px;font-size:13.5px}
+  .pad{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">CM</div>
+      <div><b>Cole Manasian</b><span>IT administrator</span></div>
+    </div>
+    <nav class="navgrp" aria-label="Sections">
+      <div class="navlabel">Projects</div>
+      <a class="nav" href="#finance-dashboard">Finance Dashboard</a>
+      <a class="nav" href="#signin-review">Sign-in Log Review</a>
+      <a class="nav" href="#ticketing">IT Ticketing System</a>
+      <a class="nav" href="#alloy-matcher">Alloy Matcher</a>
+      <a class="nav" href="#project-desk">Project Desk</a>
+      <div class="navlabel">More</div>
+      <a class="nav" href="#contact">Contact</a>
+    </nav>
+  </aside>
+
+  <main class="panel">
+
+    <!-- intro -->
+    <style>
+      .hero h1{margin:0 0 6px;font-size:34px;font-weight:600;letter-spacing:-.022em;line-height:1.12}
+      .hero .role{margin:0 0 18px;font-size:16.5px;color:var(--accent);font-weight:500}
+      .hero p.lead{margin:0;max-width:64ch;font-size:16px;line-height:1.62;color:var(--ink-2)}
+      .hero .note{margin:18px 0 0;max-width:64ch;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+      .hero .note b{color:var(--ink);font-weight:600}
+      .hero .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+      .btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:14px;text-decoration:none}
+      .btn:hover{border-color:var(--ink-3)}
+      .btn.primary{border-color:transparent;background:var(--accent);color:var(--accent-ink);font-weight:600}
+      .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-top:30px}
+      .tile{display:grid;gap:3px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--surface)}
+      .tile:hover{border-color:var(--line-2);background:var(--surface-2)}
+      .tile .n{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);letter-spacing:-.01em;line-height:1.2}
+      .tile .l{font-size:13px;color:var(--ink-3)}
+      .tile .p{margin-top:6px;font-size:14px;font-weight:600}
+    </style>
+    <header class="hero pad">
+      <h1>Cole Manasian</h1>
+      <p class="role">IT administrator focused on identity, security, and automation</p>
+      <p class="lead">I'm the only IT person at a company of about 70 people. Along with the day-to-day support, I build tools that take manual work off people's plates, mine included. These are five of them, with what the problem was, what I built, and what changed.</p>
+      <p class="note"><b>How I build.</b> These projects are AI-assisted. I'm an IT administrator, not a software developer, and most of the code was written with Claude. My part is finding the problem, deciding how the tool should work, directing the build, testing it against the real work, and supporting it once people use it.</p>
+      <div class="links">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/Panda-7-Debug" rel="noopener">GitHub</a>
+        <a class="btn" id="li-top" href="#" rel="noopener" hidden>LinkedIn</a>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#finance-dashboard"><span class="n">30&ndash;50 hrs</span><span class="l">given back each month</span><span class="p">Finance Dashboard</span></a>
+        <a class="tile" href="#signin-review"><span class="n">45 &rarr; 15 min</span><span class="l">of log review per day</span><span class="p">Sign-in Log Review</span></a>
+        <a class="tile" href="#ticketing"><span class="n">~50 / week</span><span class="l">tickets tracked</span><span class="p">IT Ticketing System</span></a>
+        <a class="tile" href="#alloy-matcher"><span class="n">536 alloys</span><span class="l">in the reference database</span><span class="p">Alloy Matcher</span></a>
+        <a class="tile" href="#project-desk"><span class="n">~7 projects</span><span class="l">tracked at a time</span><span class="p">Project Desk</span></a>
+      </div>
+    </header>
+
+    <!-- case studies -->
+    <style>
+      .case{border-top:1px solid var(--line);scroll-margin-top:14px}
+      .case .kind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+      .case h2{margin:6px 0 4px;font-size:25px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+      .case .tag{margin:0;font-size:16px;color:var(--ink-2);max-width:60ch}
+      .cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:34px;margin-top:24px;align-items:start}
+      .story{display:grid;gap:20px;max-width:66ch}
+      .blk h3{margin:0 0 5px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+      .blk p{margin:0;font-size:15.5px;line-height:1.64;color:var(--ink)}
+      .glance{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:16px}
+      .glance h3{margin:0 0 10px;font-size:13.5px;font-weight:600}
+      .glance dl{margin:0;display:grid;gap:10px}
+      .glance dt{font-size:12.5px;color:var(--ink-3)}
+      .glance dd{margin:1px 0 0;font-size:14px;font-weight:500}
+      .glance dd.mono{font-size:13.5px}
+      .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+      .chip{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+      @media (max-width:980px){.cols{grid-template-columns:minmax(0,1fr);gap:22px}}
+    </style>
+
+    <section class="case pad" id="finance-dashboard">
+      <div class="kind">Desktop app &middot; Finance</div>
+      <h2>Finance Dashboard</h2>
+      <p class="tag">Desktop app that turned hours of manual Excel work into a one-minute run.</p>
+      <div class="cols">
+        <div class="story">
+          <div class="blk"><h3>The problem</h3><p>The finance lead at a 70-person metals trading company did month-end close, daily payment entries, and vendor advance reconciliation by hand in Excel. Month end alone took 5 to 6 hours with double-checking. Daily payment prep took 1 to 2 hours.</p></div>
+          <div class="blk"><h3>What I built</h3><p>I started with two standalone tools, one for month end and one for daily payments. Once the plan grew to a handful of tools, I rebuilt them into a single Windows app so everything lived in one place. Each tool takes a workbook, runs the same steps she did by hand, shows a preview of the totals, and exports a finished file.</p></div>
+          <div class="blk"><h3>How it works</h3><p>I built the app with Claude Code. It uses Tauri, React and TypeScript, and the tools are Python scripts. Each tool is its own folder, so adding a new one doesn't mean rebuilding the app. It ships as one installer with Python bundled in, so nothing else has to be installed on her PC. Every run is logged.</p></div>
+          <div class="blk"><h3>The result</h3><p>Month end went from 5 to 6 hours to a minute or two, plus her review of the numbers. Daily payments went from 1 to 2 hours to a minute or two, and the output uploads straight to QuickBooks with no editing. Vendor advances, run twice a month, went from 1 to 3 hours to minutes. Altogether that's about 30 to 50 hours a month back.</p></div>
+        </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Month end</dt><dd class="mono">5&ndash;6 hrs &rarr; 1&ndash;2 min</dd></div>
+            <div><dt>Daily payments</dt><dd class="mono">1&ndash;2 hrs &rarr; 1&ndash;2 min</dd></div>
+            <div><dt>Vendor advances, twice a month</dt><dd class="mono">1&ndash;3 hrs &rarr; minutes</dd></div>
+            <div><dt>Tools in the app</dt><dd>4</dd></div>
+            <div><dt>Used by</dt><dd>The finance lead</dd></div>
+          </dl>
+          <div class="stack"><span class="chip">Claude Code</span><span class="chip">Tauri v2</span><span class="chip">Rust</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">openpyxl</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case pad" id="signin-review">
+      <div class="kind">AI skill &middot; Security</div>
+      <h2>Sign-in Log Review</h2>
+      <p class="tag">An AI skill that reviews Microsoft Entra sign-in logs so a one-person IT team doesn't have to read them line by line.</p>
+      <div class="cols">
+        <div class="story">
+          <div class="blk"><h3>The problem</h3><p>As the only IT admin for about 70 users across two Microsoft 365 tenants, I was reading the sign-in logs myself about three times a day. Each pass took around 15 minutes, going through both successful and failed sign-ins to make sure nobody was in who shouldn't be and nothing looked off.</p></div>
+          <div class="blk"><h3>What I built</h3><p>A Claude skill that opens the sign-in logs in my own browser session and reviews them against a set of rules I defined. It flags successful sign-ins from outside the country, password spray patterns, legacy authentication, repeated MFA denials, and attempts on disabled accounts. It knows the office IP addresses, so normal traffic is skipped. It ends with a short summary: what to look at, why, and what to do next.</p></div>
+          <div class="blk"><h3>How it works</h3><p>The skill is read-only. It never changes anything in the tenant, and anything that needs action comes back to me as a recommendation. I don't hold Global Admin, so an app registration with API access would have needed someone else to create and approve it. Running it through my existing browser session uses only the access I already have, and I can look at the same screen it just read when it finishes.</p></div>
+          <div class="blk"><h3>The result</h3><p>I run it two or three times a day and each run takes about five minutes, in place of 45 minutes a day of reading by hand. While reviewing the logs I spotted an ongoing password spray against the tenant. I responded by tightening lockout and password protection settings and adding two Conditional Access policies, one blocking legacy authentication and one blocking Azure management access for non-admins. The skill now tracks the spray on every run and checks that those policies aren't blocking anyone they shouldn't.</p></div>
+        </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Before</dt><dd class="mono">3 passes &times; 15 min a day</dd></div>
+            <div><dt>Now</dt><dd class="mono">2&ndash;3 runs &times; 5 min</dd></div>
+            <div><dt>Scope</dt><dd>About 70 users, two tenants</dd></div>
+            <div><dt>Access</dt><dd>Read-only, my own session</dd></div>
+          </dl>
+          <div class="stack"><span class="chip">Claude</span><span class="chip">Claude in Chrome</span><span class="chip">Microsoft Entra ID</span><span class="chip">Conditional Access</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case pad" id="ticketing">
+      <div class="kind">Internal system &middot; IT operations</div>
+      <h2>In-House IT Ticketing System</h2>
+      <p class="tag">A help desk built into the software everyone already had open.</p>
+      <div class="cols">
+        <div class="story">
+          <div class="blk"><h3>The problem</h3><p>IT requests came in by phone, text, or someone calling me over to their desk. Nothing was written down unless I wrote it myself, so there was no record of how often an issue came back or what fixed it last time.</p></div>
+          <div class="blk"><h3>What I did</h3><p>I designed the system and my manager wrote the code. We built it inside the company's existing logistics platform, since nearly every employee already had a login and used it daily. I set the requirements: one queue for both companies, an email to me on every new ticket, and tickets that work as my own log, where I add the notes after helping someone in person or by phone. I also wrote the how-to guides and rolled it out to staff.</p></div>
+          <div class="blk"><h3>How it works</h3><p>Staff submit a ticket from their desk and I get an email. I work it, add notes, and close it. I also built a Claude skill that logs finished work as a completed ticket for me, so quick fixes that never got a ticket still end up in the record.</p></div>
+          <div class="blk"><h3>The result</h3><p>About 50 tickets a week now go through it, and every one has a history. I can see how many times an issue has come up and what I did to fix it. It also shows where my time goes. So far the repeat requests are mostly hands-on work, like remote sessions and walking people through everyday software, so the next step is using that data to decide what's worth documenting for self-service or automating.</p></div>
+        </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Volume</dt><dd class="mono">about 50 tickets a week</dd></div>
+            <div><dt>Queue</dt><dd>One, shared by two companies</dd></div>
+            <div><dt>My part</dt><dd>Design, requirements, user guides, rollout</dd></div>
+            <div><dt>Code</dt><dd>Written by my manager</dd></div>
+          </dl>
+          <div class="stack"><span class="chip">Internal web platform</span><span class="chip">Claude skill</span><span class="chip">Notion</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case pad" id="alloy-matcher">
+      <div class="kind">Desktop app &middot; Trading</div>
+      <h2>Alloy Matcher</h2>
+      <p class="tag">Reads a chemistry report and tells a trader which alloy the material can be sold as.</p>
+      <div class="cols">
+        <div class="story">
+          <div class="blk"><h3>The problem</h3><p>Traders at a metals trading company get chemistry readings on scrap aluminum and need to know which alloy it matches before they can price and sell it. The reference guide lists more than 500 alloys. Two people in the office could read the chemistry well, so everyone else waited until one of them was free.</p></div>
+          <div class="blk"><h3>What I built</h3><p>A tool that takes anything with chemistry readings on it, whether that's an Excel file, a PDF, or a photo, and compares it against the full alloy guide. It returns the closest alloy families so the trader can decide how to sell the material. A second mode checks material against the grade it was sold as and flags it when the chemistry doesn't agree.</p></div>
+          <div class="blk"><h3>How it works</h3><p>Working with Claude Code, I turned the alloy guide into a reference database of 536 alloys and built a scoring engine in TypeScript. Claude reads the values off the document and the engine does the matching, so the same readings always produce the same answer. Each result shows which alloys came closest and why. It runs as a Windows desktop app, with a short table of matches plus a detailed Excel report.</p></div>
+          <div class="blk"><h3>The result</h3><p>The desktop app is in beta on two traders' PCs. It has caught material listed under the wrong alloy more than once, in time for the mistake to be fixed. Since then the company has rolled out Claude to everyone, and most traders now upload the guide and ask it directly in whatever format they prefer, so the app may not need to go further than beta.</p></div>
+        </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Reference database</dt><dd class="mono">536 alloys</dd></div>
+            <div><dt>Accepts</dt><dd>Excel, PDF, photo</dd></div>
+            <div><dt>Status</dt><dd>Beta on two PCs</dd></div>
+            <div><dt>Caught</dt><dd>Wrong-alloy listings, more than once</dd></div>
+          </dl>
+          <div class="stack"><span class="chip">Claude Code</span><span class="chip">Claude API</span><span class="chip">TypeScript</span><span class="chip">Tauri</span><span class="chip">React</span><span class="chip">Rust</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case pad" id="project-desk">
+      <div class="kind">AI skill &middot; Personal workflow</div>
+      <h2>Project Desk</h2>
+      <p class="tag">A project board that keeps itself up to date.</p>
+      <div class="cols">
+        <div class="story">
+          <div class="blk"><h3>The problem</h3><p>As a one-person IT department I usually have several projects running at once, most of them waiting on someone else. I tracked them in Todoist and other project apps, but the board only stayed current if I stopped to update it.</p></div>
+          <div class="blk"><h3>What I built</h3><p>A project board that runs alongside the AI assistant I already work in. Each project has its tasks, reminders, notes on what's done, and a "waiting on" section. When I work on something in a chat, a skill checks whether it belongs to an existing project and updates that project for me. For new work that will take more than a day, it asks once whether to add it.</p></div>
+          <div class="blk"><h3>How it works</h3><p>The board is a web page with its own stored data, and the skill is a set of rules for when to read and write to it. It links projects to help desk ticket numbers, and it's limited to work topics so nothing personal ends up on it.</p></div>
+          <div class="blk"><h3>The result</h3><p>I have about seven projects on it right now. I can see where each one stands and which steps are done without rebuilding that from memory. When someone asks for an update, the "waiting on" section tells me where things are and who I'm waiting on.</p></div>
+        </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Active projects</dt><dd class="mono">about 7</dd></div>
+            <div><dt>Replaced</dt><dd>Todoist and similar apps</dd></div>
+            <div><dt>Updates</dt><dd>Automatic, from work chats</dd></div>
+            <div><dt>Used by</dt><dd>Just me</dd></div>
+          </dl>
+          <div class="stack"><span class="chip">Claude skills</span><span class="chip">Claude artifacts</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <style>
+      .contact h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+      .contact p{margin:0;max-width:62ch;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+      .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+      .way{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;color:inherit}
+      a.way:hover{border-color:var(--line-2);background:var(--surface-2)}
+      .way .k{font-size:12.5px;color:var(--ink-3)}
+      .way .v{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+      .foot{margin-top:26px;font-size:13px;color:var(--ink-3)}
+    </style>
+    <section class="case contact pad" id="contact">
+      <h2>Contact</h2>
+      <p>The projects above were built for an employer, so the write-ups describe the work without the code or company data.</p>
+      <div class="ways">
+        <a class="way" id="mail" href="#contact"><span class="k">Email</span><span class="v" id="mail-v">cole.manasian001 at gmail dot com</span></a>
+        <a class="way" id="li" href="#" rel="noopener" hidden><span class="k">LinkedIn</span><span class="v" id="li-v"></span></a>
+        <a class="way" href="https://github.com/Panda-7-Debug" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/Panda-7-Debug</span></a>
+      </div>
+      <p class="foot">Time savings are estimates from the people doing the work.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// LinkedIn profile URL. Leave empty to hide the LinkedIn links.
+var LINKEDIN = "https://www.linkedin.com/in/cole-manasian/";
+
+// Email is assembled here so the full address never sits in the page source for scrapers.
+(function () {
+  var user = ["cole", "manasian001"].join(".");
+  var host = ["gmail", "com"].join(".");
+  var addr = user + "@" + host;
+  var a = document.getElementById("mail");
+  document.getElementById("mail-v").textContent = addr;
+  a.href = "mailto:" + addr;
+})();
+
+(function () {
+  if (!LINKEDIN) return;
+  var shown = LINKEDIN.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  ["li", "li-top"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.href = LINKEDIN;
+    el.hidden = false;
+  });
+  document.getElementById("li-v").textContent = shown;
+})();
+
+// Highlight the sidebar link for the section in view.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var links = {};
+  document.querySelectorAll(".side .nav").forEach(function (l) { links[l.getAttribute("href").slice(1)] = l; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle("on", k === e.target.id); });
+    });
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  document.querySelectorAll("section.case").forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
